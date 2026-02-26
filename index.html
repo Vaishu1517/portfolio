@@ -1,9 +1,89 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Portfolio</title>
+  <title>Scorpion Cursor Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .scorpion {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      pointer-events: none;
+      transition: transform 0.05s linear;
+    }
+
+    .tail {
+      position: absolute;
+      width: 6px;
+      height: 20px;
+      background: orange;
+      border-radius: 10px;
+      left: 17px;
+      top: -15px;
+      transform-origin: bottom center;
+      animation: tailMove 0.5s infinite alternate;
+    }
+
+    .body {
+      width: 40px;
+      height: 25px;
+      background: orange;
+      border-radius: 20px;
+      position: absolute;
+      top: 10px;
+    }
+
+    .eye {
+      width: 6px;
+      height: 6px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      top: 15px;
+    }
+
+    .eye.left { left: 10px; }
+    .eye.right { right: 10px; }
+
+    @keyframes tailMove {
+      from { transform: rotate(20deg); }
+      to { transform: rotate(-20deg); }
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-top: 200px;
+      font-family: Arial;
+    }
+  </style>
 </head>
-<body style="background:black; color:white; text-align:center;">
-  <h1>Hello, My Portfolio is Working 🎉</h1>
+
+<body>
+
+<h1>🦂 Move Your Mouse!</h1>
+
+<div class="scorpion" id="scorpion">
+  <div class="tail"></div>
+  <div class="body"></div>
+  <div class="eye left"></div>
+  <div class="eye right"></div>
+</div>
+
+<script>
+  const scorpion = document.getElementById("scorpion");
+
+  document.addEventListener("mousemove", (e) => {
+    scorpion.style.left = e.pageX - 20 + "px";
+    scorpion.style.top = e.pageY - 20 + "px";
+  });
+</script>
+
 </body>
 </html>
